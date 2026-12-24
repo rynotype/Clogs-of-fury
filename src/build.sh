@@ -13,6 +13,10 @@ for key, value in {
     '__PNG__': b64('hero.png'),
     '__KPNG__': b64('kid.png'),
     '__GPNG__': b64('guy.png'),
+    '__MMETA__': open('mitch.json').read(),
+    '__MPNG__': b64('mitch.png'),
+    '__TMETA__': open('tate.json').read(),
+    '__TPNG__': b64('tate.png'),
 }.items():
     s = s.replace(key, value)
 open('../index.html', 'w', encoding='utf-8').write(s)
