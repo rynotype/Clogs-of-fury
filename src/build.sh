@@ -4,8 +4,14 @@ set -euo pipefail
 cd "$(dirname "$0")"
 python3 - <<'PY'
 import base64
+b64 = lambda f: base64.b64encode(open(f, 'rb').read()).decode()
 s = open('src.html', encoding='utf-8').read()
-s = s.replace('__META__', open('hero.json').read())
-s = s.replace('__PNG__', base64.b64encode(open('hero.png', 'rb').read()).decode())
+for key, value in {
+    '__META__': open('hero.json').read(),
+    '__KMETA__': open('kid.json').read(),
+    '__PNG__': b64('hero.png'),
+    '__KPNG__': b64('kid.png'),
+}.items():
+    s = s.replace(key, value)
 open('../index.html', 'w', encoding='utf-8').write(s)
 PY

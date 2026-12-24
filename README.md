@@ -1,10 +1,15 @@
 # Clogs of Fury
 
-A pixel-art beat 'em up. One man in a Santa hat and clogs fights giant rats through a snowy street, a sewer and a cheese factory, then takes on the Rat King.
+A pixel-art beat 'em up. Pick a player and fight giant rats through a snowy street, a sewer and a cheese factory, then take on the Rat King.
 
 ## Play
 
 Open `index.html` in a browser. There is nothing to install.
+
+## Players
+
+- **Clogs**: hits harder, reaches farther and has more health.
+- **Stripes**: moves and punches faster, jumps higher and refills spin energy sooner.
 
 ## Controls
 
@@ -24,5 +29,5 @@ Open `index.html` in a browser. There is nothing to install.
 
 Edit `src/src.html`, then run `src/build.sh` (needs Python 3) to rebuild `index.html`. Don't edit `index.html` directly, because the build overwrites it.
 
-- `src/hero.png`: the hero's sprite parts
-- `src/hero.json`: where each part sits in `hero.png`
+- `src/hero.png`, `src/hero.json`: sprite parts for Clogs and where each one sits
+- `src/kid.png`, `src/kid.json`: the same for Stripes
