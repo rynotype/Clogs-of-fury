@@ -9,8 +9,10 @@ s = open('src.html', encoding='utf-8').read()
 for key, value in {
     '__META__': open('hero.json').read(),
     '__KMETA__': open('kid.json').read(),
+    '__GMETA__': open('guy.json').read(),
     '__PNG__': b64('hero.png'),
     '__KPNG__': b64('kid.png'),
+    '__GPNG__': b64('guy.png'),
 }.items():
     s = s.replace(key, value)
 open('../index.html', 'w', encoding='utf-8').write(s)
